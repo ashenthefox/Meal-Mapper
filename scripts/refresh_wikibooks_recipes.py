@@ -25,11 +25,7 @@ API_URL = "https://en.wikibooks.org/w/api.php"
 SOURCE_URL = "https://en.wikibooks.org/wiki/Cookbook"
 LICENSE_URL = "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
 EXTRACTOR_VERSION = 4
-DEFAULT_USER_AGENT = (
-    "FoodGraphCourseDemo/0.1 "
-    "(educational local snapshot; "
-    "https://github.com/teopaleface/foodgraph-kg-assistant)"
-)
+DEFAULT_USER_AGENT = "MealMapper/1.0.0 (https://github.com/teopaleface/Meal-Mapper)"
 INGREDIENT_HEADING = re.compile(
     r"(?ims)^==+\s*(?:ingredients?|ingredient list)\s*==+\s*(.*?)(?=^==+[^=]|\Z)"
 )

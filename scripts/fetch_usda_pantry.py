@@ -13,6 +13,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
+USER_AGENT = "MealMapper/1.0.0 (https://github.com/teopaleface/Meal-Mapper)"
 NUTRIENTS = {
     "energy_kcal_100g": ("Energy", "KCAL"), "proteins_g": ("Protein", "G"),
     "carbohydrates_g": ("Carbohydrate, by difference", "G"), "sugars_g": ("Sugars, Total", "G"),
@@ -26,7 +27,7 @@ def request(path: str, body: dict) -> dict:
     if not key: raise RuntimeError("USDA_FDC_API_KEY is required")
     raw = json.dumps(body).encode()
     req = Request("https://api.nal.usda.gov/fdc/v1/" + path + "?api_key=" + key,
-                  data=raw, headers={"Content-Type":"application/json", "User-Agent":"MealMapper/0.1"}, method="POST")
+                  data=raw, headers={"Content-Type":"application/json", "User-Agent":USER_AGENT}, method="POST")
     with urlopen(req, timeout=3) as response: return json.load(response)
 
 def query_for(ingredient: str) -> str:
